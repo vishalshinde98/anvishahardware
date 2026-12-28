@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Single-page marketing site with no backend: sections are components in `src/components/site/`, composed in `src/routes/index.tsx`. Why: the owner wants a lightweight site, not an ecommerce app.
+- Business details and WhatsApp/call/directions links live only in `src/lib/site.ts`; the catalogue (categories, products) lives only in `src/data/products.ts`. Why: one place to update.
+- Images are compressed WebP uploaded as CDN assets (`src/assets/*.asset.json`), with width/height set and lazy loading below the first screen. Why: fast loading on mobile networks.
+- Product category and search filters are URL search params on `/` (`category`, `q`). Why: filtered views stay shareable.
